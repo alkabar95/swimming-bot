@@ -1,0 +1,21 @@
+# Secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Local DB / data
+data/
+*.db
+*.db-*
+*.sqlite*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local tooling
+.fly/
+fly.toml.bak

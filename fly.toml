@@ -1,0 +1,35 @@
+# fly.toml
+app = "swimming-bot"  # Уникальное имя вашего приложения (можно изменить)
+primary_region = "ams"  # Регион, например, Амстердам (ams), Франкфурт (fra) или ближайший к вам
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # Здесь можно указать несекретные переменные окружения, если они нужны
+  # Например, часовой пояс для APScheduler:
+  TZ = "Europe/Moscow"
+
+# --- КРИТИЧЕСКИ ВАЖНО ДЛЯ LONG POLLING И APSCHEDULER ---
+# Мы НЕ определяем [http_service] или [[services]], потому что бот не принимает входящие HTTP-соединения.
+
+# Указываем, что это фоновый процесс (worker)
+[processes]
+  app = "python main.py"
+
+# Настройки виртуальной машины
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"  # 512 МБ достаточно для бота + aiogram + SQLAlchemy + APScheduler
+
+# --- ГАРАНТИЯ ОДНОГО ЭКЗЕМПЛЯРА ---
+# APScheduler работает внутри процесса. Если машин будет несколько, задачи будут дублироваться.
+# Поэтому мы явно запрещаем автоматическую остановку и масштабирование.
+auto_stop_machines = false
+auto_start_machines = true
+min_machines_running = 1
+
+# Постоянное хранилище для SQLite (volume "data", создан заранее)
+[mounts]
+  source = "data"
+  destination = "/data"

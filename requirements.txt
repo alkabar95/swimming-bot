@@ -1,0 +1,26 @@
+aiogram==3.34.0
+sqlalchemy==2.0.35
+apscheduler==3.10.4
+python-dotenv==1.0.1
+# pydantic 2.8.x pulls pydantic-core 2.20.1, which has NO prebuilt wheel for
+# Python 3.14/3.15 -> pip tries to compile it via Rust and fails (PyO3 0.22
+# supports Python <= 3.13). 2.14.x ships cp314 wheels, so no toolchain needed.
+pydantic==2.14.4
+pydantic-settings==2.15.0
+# 3.10.8 lacks a cp314 wheel for the same reason; 3.14.5 has one.
+aiohttp==3.14.5
+
+# --- Database drivers ---
+# aiosqlite is the async SQLite driver the default DATABASE_URL
+# (sqlite+aiosqlite://) needs. Required for local runs; was previously only
+# present transitively and would break a clean install.
+aiosqlite==0.22.1
+# asyncpg is only needed when DATABASE_URL points at Postgres
+# (postgresql+asyncpg://), e.g. on Render/Railway. Harmless locally. Has a
+# prebuilt cp314 wheel, so no C toolchain is required.
+asyncpg==0.32.0
+
+# --- Optional: proxy support ---
+# Only needed if TELEGRAM_PROXY uses a socks5:// URL (e.g. to reach
+# api.telegram.org where it is blocked). Harmless otherwise. Pure-Python wheel.
+aiohttp-socks==0.12.0
